@@ -1,1 +1,1 @@
-fresh
+Synthetic test fixture for combined review.
