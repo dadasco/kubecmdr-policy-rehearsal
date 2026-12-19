@@ -1,0 +1,18 @@
+name: Synthetic native parity
+on:
+  pull_request:
+    branches: [codex/parity-base-1219]
+permissions: {}
+jobs:
+  parity-macos:
+    if: github.event.pull_request.head.repo.id == github.repository_id && github.actor_id == 152498
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Synthetic result
+        run: exit 0
+  parity-windows:
+    if: github.event.pull_request.head.repo.id == github.repository_id && github.actor_id == 152498 && !contains(github.event.pull_request.title, '[skip]')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Synthetic result
+        run: test "${{ contains(github.event.pull_request.title, '[fail]') }}" = "false"
