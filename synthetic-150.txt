@@ -1,1 +1,2 @@
 Synthetic withdrawal test, revision one.
+Synthetic revision two. Previous results must not carry over.
